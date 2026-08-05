@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --color-azul-sierra: #1f3648;
+  --color-verde-pinar: #3e5a3f;
+  --color-piedra-granito: #a79e90;
+  --color-terracota-teja: #a85c3e;
+  --color-madera-roble: #6b4a32;
+  --color-ocre-atardecer: #c08a3e;
+  --color-lavanda-jardin: #8d82ae;
+  --color-crema-piedra: #f3eee3;
+  --color-blanco-roto: #fbfaf7;
+  --color-grafito: #2b2b28;
+}
+
+@theme inline {
+  --color-azul-sierra: var(--color-azul-sierra);
+  --color-verde-pinar: var(--color-verde-pinar);
+  --color-piedra-granito: var(--color-piedra-granito);
+  --color-terracota-teja: var(--color-terracota-teja);
+  --color-madera-roble: var(--color-madera-roble);
+  --color-ocre-atardecer: var(--color-ocre-atardecer);
+  --color-lavanda-jardin: var(--color-lavanda-jardin);
+  --color-crema-piedra: var(--color-crema-piedra);
+  --color-blanco-roto: var(--color-blanco-roto);
+  --color-grafito: var(--color-grafito);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-work-sans);
+  --font-accent: var(--font-caveat);
+}
+
+body {
+  background: var(--color-crema-piedra);
+  color: var(--color-grafito);
+  font-family: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+}
