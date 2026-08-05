@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import RelevanceChatBubble from "@/components/RelevanceChatBubble";
 
 const HIGHLIGHTS = [
   {
@@ -171,6 +172,8 @@ export default function Home() {
           Contactar ahora
         </Link>
       </section>
+
+      <RelevanceChatBubble />
     </div>
   );
 }
