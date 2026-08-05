@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Baja de comunicaciones | El Rincón de Gredos</title>
+<link rel="icon" href="/images/logo_seal.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Work+Sans:wght@400;500;600&display=swap"
+  rel="stylesheet"
+/>
+<style>
+  :root {
+    --azul-sierra: #1f3648;
+    --verde-pinar: #3e5a3f;
+    --piedra-granito: #a79e90;
+    --terracota-teja: #a85c3e;
+    --ocre-atardecer: #c08a3e;
+    --crema-piedra: #f3eee3;
+    --blanco-roto: #fbfaf7;
+    --grafito: #2b2b28;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--crema-piedra);
+    color: var(--grafito);
+    font-family: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+    text-align: center;
+  }
+
+  .logo {
+    width: 56px;
+    height: 56px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 32rem;
+    background: var(--blanco-roto);
+    border: 1px solid rgba(167, 158, 144, 0.4);
+    border-radius: 1rem;
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .spinner {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid rgba(31, 54, 72, 0.15);
+    border-top-color: var(--ocre-atardecer);
+    animation: spin 0.8s linear infinite;
+  }
+
+  .spinner[hidden] {
+    display: none;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  h1 {
+    margin: 0;
+    font-family: "Fraunces", ui-serif, Georgia, serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    color: var(--azul-sierra);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.975rem;
+    line-height: 1.6;
+    color: rgba(43, 43, 40, 0.8);
+  }
+
+  a {
+    color: var(--terracota-teja);
+  }
+
+  @media (min-width: 640px) {
+    h1 {
+      font-size: 1.75rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <img class="logo" src="/images/logo_seal.png" alt="El Rincón de Gredos" />
+
+  <div class="card">
+    <div id="spinner" class="spinner" role="status" aria-hidden="true"></div>
+    <h1 id="title">Un momento...</h1>
+    <p id="message">Estamos gestionando tu baja de las comunicaciones de El Rincón de Gredos.</p>
+  </div>
+
+  <script>
+    (function () {
+      var WEBHOOK_URL =
+        "https://api-d7b62b.stack.tryrelevance.com/latest/agents/hooks/custom-trigger/736ffddd-2353-4bae-b5b4-fe31657cb44a/72b476c7-baf1-4788-acef-66e14e6fe66b";
+
+      var spinnerEl = document.getElementById("spinner");
+      var titleEl = document.getElementById("title");
+      var messageEl = document.getElementById("message");
+
+      function setState(title, message, hideSpinner) {
+        titleEl.textContent = title;
+        messageEl.textContent = message;
+        if (hideSpinner) spinnerEl.hidden = true;
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var email = params.get("email");
+
+      if (!email) {
+        setState(
+          "No hemos podido identificarte",
+          "Este enlace no incluye tu email. Usa el enlace de baja tal y como aparece en el correo que recibiste, o escríbenos a estebancarranzacueva@gmail.com.",
+          true
+        );
+        return;
+      }
+
+      fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email }),
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error("request failed");
+          setState(
+            "Listo — No volverás a recibir nuestras ofertas",
+            "Hemos dado de baja " + email + " de nuestras comunicaciones. Sentimos verte marchar.",
+            true
+          );
+        })
+        .catch(function () {
+          setState(
+            "No hemos podido procesar tu baja",
+            "Inténtalo de nuevo en unos minutos o escríbenos directamente a estebancarranzacueva@gmail.com y lo gestionamos a mano.",
+            true
+          );
+        });
+    })();
+  </script>
+</body>
+</html>
